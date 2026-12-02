@@ -16,11 +16,11 @@ phone is powering the chip. There's no battery: everything runs off the phone's 
 
 ### Videos
 
-| [![Tap: the chip lands on a phone, the LED lights and the read appears](docs/images/video-posters/royalflux-tap.jpg)](docs/videos/royalflux-tap.mp4) | [![Spin: a floating chip turns to show both sides](docs/images/video-posters/royalflux-spin.jpg)](docs/videos/royalflux-spin.mp4) | [![Macro: the camera glides over the parts as the LED turns on](docs/images/video-posters/royalflux-macro.jpg)](docs/videos/royalflux-macro.mp4) |
+| [![Tap: the chip lands on a phone, the LED lights and the read appears](docs/images/video-posters/royalflux-tap.jpg)](https://github.com/alislaboratory/RoyalFlux/raw/main/docs/videos/royalflux-tap.mp4) | [![Spin: a floating chip turns to show both sides](docs/images/video-posters/royalflux-spin.jpg)](https://github.com/alislaboratory/RoyalFlux/raw/main/docs/videos/royalflux-spin.mp4) | [![Macro: the camera glides over the parts as the LED turns on](docs/images/video-posters/royalflux-macro.jpg)](https://github.com/alislaboratory/RoyalFlux/raw/main/docs/videos/royalflux-macro.mp4) |
 |:---:|:---:|:---:|
 | **Tap** (5 s): the chip lands on a phone, the LED lights and the read appears | **Spin** (5 s): a floating chip turns to show the art side and the lit parts side | **Macro** (4 s): a close glide over the parts as the LED turns on |
 
-<sub>Click a frame to open the MP4 (1920 × 1080, 30 fps).</sub>
+<sub>Click a frame to download the MP4 (1920 × 1080, 30 fps). The files are also in [`docs/videos/`](docs/videos/).</sub>
 
 > **Status:** the design passes KiCad's design checks (DRC and ERC). The first 20 boards, in green solder mask
 > with ENIG, are on order from JLCPCB and haven't been tested yet.
