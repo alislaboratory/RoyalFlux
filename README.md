@@ -14,8 +14,8 @@ phone is powering the chip. There's no battery: everything runs off the phone's 
 | ![Low-angle profile of the chip](docs/images/blender/poker-chip-low-angle.jpg) | ![KiCad 3D render of the parts side](docs/images/kicad/pcb-iso-bottom.png) |
 | A low angle shows the 1.6 mm board edge | KiCad 3D view of the parts side |
 
-> **Status:** the design is finished and passes KiCad's design checks (DRC and ERC). The JLCPCB files are ready,
-> but the first batch hasn't been built or tested yet.
+> **Status:** the design passes KiCad's design checks (DRC and ERC). The first 20 boards, in green solder mask
+> with ENIG, are on order from JLCPCB and haven't been tested yet.
 
 ---
 
@@ -39,7 +39,7 @@ phone is powering the chip. There's no battery: everything runs off the phone's 
 |---|---|
 | Size | Ø 39 mm round, 1.6 mm FR-4 (standard poker chip diameter) |
 | Stackup | 2 layers, 1 oz copper |
-| Finish | Red solder mask, white silkscreen, ENIG (gold) exposed copper for the artwork |
+| Finish | Green solder mask, white silkscreen, ENIG (gold) exposed copper for the artwork |
 | NFC tag | NXP NT3H2111 (NTAG I²C plus 1k): ISO 14443A, NFC Forum Type 2, 888 bytes of user memory |
 | Antenna | 6-turn printed copper spiral on the back layer, 2.53 µH, tuned to about 13.9 MHz |
 | Indicator | Red 0603 LED, powered from the tag's energy-harvesting output |
@@ -71,7 +71,7 @@ The full design notes are in [docs/smart-chip-system.md](docs/smart-chip-system.
 **Front:** an all-graphics face with edge spots, a gold ENIG ring, a dashed silkscreen ring, the four suits and the
 denomination.
 
-**Back:** the same design, plus the coil. You can see the coil's 6 turns under the red solder mask around the outside.
+**Back:** the same design, plus the coil. You can see the coil's 6 turns under the green solder mask around the outside.
 The parts sit in the middle.
 
 ![KiCad close-up of the parts](docs/images/kicad/pcb-parts-closeup.png)
@@ -130,12 +130,12 @@ Everything JLCPCB needs is in [`mfg/jlcpcb-20261202/poker-chip/`](mfg/jlcpcb-202
 | `drc.rpt` | KiCad DRC report: 0 violations, 0 unconnected pads |
 
 1. Upload `poker-chip-gerbers-JLCPCB.zip` at [jlcpcb.com](https://jlcpcb.com/).
-2. Choose these PCB options: **2 layers, 1.6 mm, red solder mask, white silkscreen, ENIG, 1 oz copper**.
+2. Choose these PCB options: **2 layers, 1.6 mm, green solder mask, white silkscreen, ENIG, 1 oz copper**.
 3. Turn on **PCB Assembly**, choose the **bottom side**, then upload the BOM and CPL files.
 4. In the parts review, check that each part's rotation and pin 1 are right, especially U1 and D1's polarity.
 
 U1 is an "extended" part at JLCPCB, so there's a one-off loading fee for it. The other three are JLCPCB
-basic parts. This design was set up for 10 boards.
+basic parts. The first order was 20 boards.
 
 ## Writing data to a chip
 
@@ -207,7 +207,7 @@ python3 make_poker_chip.py /tmp/new-chip.kicad_pcb 500   # second argument: the 
   The schematic is exported with `kicad-cli sch export svg`.
 - **Product shots** (`docs/images/blender/`) were rendered in Blender 5.3 with Cycles. Claude Code built the scene
   through the official [Blender MCP server](https://projects.blender.org/lab/blender_mcp). The board isn't a generic
-  stand-in: KiCad's real copper, solder mask and silkscreen layers decide where the render shows gold, red mask and
+  stand-in: KiCad's real copper, solder mask and silkscreen layers decide where the render shows gold, green mask and
   white print, with small height differences between the layers. The parts are KiCad's 3D models in their real
   positions. [`blender/poker-chip-scene.blend`](blender/poker-chip-scene.blend) has everything packed in. Open it to
   re-render or try other angles. It has four cameras: `Cam_Hero`, `Cam_Macro`, `Cam_TopDown` and `Cam_Low`.

@@ -2,11 +2,11 @@
   "kind": "pcb",
   "name": "NFC poker chip",
   "source": "poker-chip.kicad_pcb",
-  "qty": 10,
+  "qty": 20,
   "options": {
     "layers": 2,
     "thickness_mm": 1.6,
-    "color": "red",
+    "color": "green",
     "finish": "enig",
     "copper_oz": 1
   },

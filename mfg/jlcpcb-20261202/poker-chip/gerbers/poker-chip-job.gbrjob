@@ -89,7 +89,7 @@
     },
     {
       "Type": "SolderMask",
-      "Color": "Red",
+      "Color": "Green",
       "Thickness": 0.01,
       "Name": "Top Solder Mask"
     },
@@ -112,7 +112,7 @@
     },
     {
       "Type": "SolderMask",
-      "Color": "Red",
+      "Color": "Green",
       "Thickness": 0.01,
       "Name": "Bottom Solder Mask"
     },

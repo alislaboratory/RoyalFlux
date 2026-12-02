@@ -1,4 +1,4 @@
-"""Generate the NFC poker chip board (39 mm round, 1.6 mm, 2-layer, red mask / ENIG / white silk).
+"""Generate the NFC poker chip board (39 mm round, 1.6 mm, 2-layer, green mask / ENIG / white silk).
 
 Art (both faces): 6 edge spots, inner gold ring, dashed silk ring, 4 gold suits, denomination.
 NFC version changes vs. the passive chip:
@@ -291,7 +291,7 @@ doc = f"""(kicad_pcb (version 20241229) (generator "pcbnew") (generator_version 
  (paper "A4")
  (title_block (title "NFC poker chip") (comment 1 "NT3H2111 tag + PCB coil, bottom side"))
  {layers}
- (setup (stackup (layer "F.SilkS" (type "Top Silk Screen") (color "White")) (layer "F.Paste" (type "Top Solder Paste")) (layer "F.Mask" (type "Top Solder Mask") (color "Red") (thickness 0.01)) (layer "F.Cu" (type "copper") (thickness 0.035)) (layer "dielectric 1" (type "core") (thickness 1.51) (material "FR4") (epsilon_r 4.5) (loss_tangent 0.02)) (layer "B.Cu" (type "copper") (thickness 0.035)) (layer "B.Mask" (type "Bottom Solder Mask") (color "Red") (thickness 0.01)) (layer "B.Paste" (type "Bottom Solder Paste")) (layer "B.SilkS" (type "Bottom Silk Screen") (color "White")) (copper_finish "ENIG") (dielectric_constraints no))
+ (setup (stackup (layer "F.SilkS" (type "Top Silk Screen") (color "White")) (layer "F.Paste" (type "Top Solder Paste")) (layer "F.Mask" (type "Top Solder Mask") (color "Green") (thickness 0.01)) (layer "F.Cu" (type "copper") (thickness 0.035)) (layer "dielectric 1" (type "core") (thickness 1.51) (material "FR4") (epsilon_r 4.5) (loss_tangent 0.02)) (layer "B.Cu" (type "copper") (thickness 0.035)) (layer "B.Mask" (type "Bottom Solder Mask") (color "Green") (thickness 0.01)) (layer "B.Paste" (type "Bottom Solder Paste")) (layer "B.SilkS" (type "Bottom Silk Screen") (color "White")) (copper_finish "ENIG") (dielectric_constraints no))
   (pad_to_mask_clearance 0) (allow_soldermask_bridges_in_footprints no)
   (tenting front back)
   (pcbplotparams (layerselection 0x00000000_00000000_55555555_5755f5ff) (outputformat 1) (outputdirectory "")))
