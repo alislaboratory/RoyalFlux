@@ -31,6 +31,7 @@ phone is powering the chip. There's no battery: everything runs off the phone's 
 - [Repository layout](#repository-layout)
 - [Working on the design](#working-on-the-design)
 - [Renders](#renders)
+- [License](#license)
 
 ## Specs
 
@@ -211,3 +212,14 @@ python3 make_poker_chip.py /tmp/new-chip.kicad_pcb 500   # second argument: the 
   positions. [`blender/poker-chip-scene.blend`](blender/poker-chip-scene.blend) has everything packed in. Open it to
   re-render or try other angles. It has four cameras: `Cam_Hero`, `Cam_Macro`, `Cam_TopDown` and `Cam_Low`.
   The stacked chips in the background are bare boards without parts, so they stack flat.
+
+## License
+
+Copyright © 2026 Ali Ashrafy.
+
+RoyalFlux is open hardware, released under the
+[CERN Open Hardware Licence Version 2 – Permissive](LICENSE) (`SPDX-License-Identifier: CERN-OHL-P-2.0`). You can use,
+modify, make and sell products based on this design, including in closed products. Keep the copyright and licence
+notices with the source files.
+
+The design is provided as-is, without warranty. See the [LICENSE](LICENSE) for the full terms.
