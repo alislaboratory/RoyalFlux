@@ -14,6 +14,14 @@ phone is powering the chip. There's no battery: everything runs off the phone's 
 | ![Low-angle profile of the chip](docs/images/blender/poker-chip-low-angle.jpg) | ![KiCad 3D render of the parts side](docs/images/kicad/pcb-iso-bottom.png) |
 | A low angle shows the 1.6 mm board edge | KiCad 3D view of the parts side |
 
+### Videos
+
+| [![Tap: the chip lands on a phone, the LED lights and the read appears](docs/images/video-posters/royalflux-tap.jpg)](docs/videos/royalflux-tap.mp4) | [![Spin: a floating chip turns to show both sides](docs/images/video-posters/royalflux-spin.jpg)](docs/videos/royalflux-spin.mp4) | [![Macro: the camera glides over the parts as the LED turns on](docs/images/video-posters/royalflux-macro.jpg)](docs/videos/royalflux-macro.mp4) |
+|:---:|:---:|:---:|
+| **Tap** (5 s): the chip lands on a phone, the LED lights and the read appears | **Spin** (5 s): a floating chip turns to show the art side and the lit parts side | **Macro** (4 s): a close glide over the parts as the LED turns on |
+
+<sub>Click a frame to open the MP4 (1920 × 1080, 30 fps).</sub>
+
 > **Status:** the design passes KiCad's design checks (DRC and ERC). The first 20 boards, in green solder mask
 > with ENIG, are on order from JLCPCB and haven't been tested yet.
 
@@ -30,7 +38,7 @@ phone is powering the chip. There's no battery: everything runs off the phone's 
 - [Writing data to a chip](#writing-data-to-a-chip)
 - [Repository layout](#repository-layout)
 - [Working on the design](#working-on-the-design)
-- [Renders](#renders)
+- [Renders and videos](#renders-and-videos)
 - [License](#license)
 
 ## Specs
@@ -162,10 +170,13 @@ before locking chips you might want to rewrite later.
 │   └── make_poker_chip.py        Script that generated the first board (artwork and coil)
 ├── docs/
 │   ├── smart-chip-system.md      Design spec
-│   └── images/                   KiCad and Blender renders used in this README
+│   ├── images/                   KiCad and Blender renders used in this README
+│   └── videos/                   Rendered MP4 clips
 ├── mfg/jlcpcb-20261202/          JLCPCB Gerbers, BOM and CPL
 └── blender/
-    └── poker-chip-scene.blend    The product-shot scene (textures packed)
+    ├── poker-chip-scene.blend    The product-shot scene (textures packed)
+    ├── render_videos.py          Sets up and renders the video clips
+    └── encode_video.py           Turns rendered frames into an MP4
 ```
 
 ## Working on the design
@@ -201,7 +212,7 @@ coil footprint in `lib/poker-chip.pretty/`, so run it on a branch or a copy.
 python3 make_poker_chip.py /tmp/new-chip.kicad_pcb 500   # second argument: the denomination printed on the chip
 ```
 
-## Renders
+## Renders and videos
 
 - **KiCad renders** (`docs/images/kicad/`) come from `kicad-cli pcb render` using the board's own colors.
   The schematic is exported with `kicad-cli sch export svg`.
@@ -217,6 +228,17 @@ python3 make_poker_chip.py /tmp/new-chip.kicad_pcb 500   # second argument: the 
   - `Cam_Hero`: an earlier table shot that isn't used in this README.
 
   The stacked chips in the background are bare boards without parts, so they stack flat.
+- **Videos** (`docs/videos/`) come from the same scene. [`render_videos.py`](blender/render_videos.py) adds each
+  clip's animation, camera and lights when it runs, so the saved `.blend` stays a stills scene. The tap clip animates
+  the LED and the phone screen too. [`encode_video.py`](blender/encode_video.py) uses Blender's built-in FFmpeg to turn
+  the frames into an MP4, so no separate ffmpeg install is needed:
+
+  ```bash
+  blender -b blender/poker-chip-scene.blend --python blender/render_videos.py -- tap anim /tmp/frames
+  blender -b --factory-startup --python blender/encode_video.py -- /tmp/frames/tap docs/videos/royalflux-tap.mp4
+  ```
+
+  The clips use 96 samples per frame at 1920 × 1080. On an M5 Pro GPU each frame took about 7–13 s.
 
 ## License
 
