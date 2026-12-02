@@ -5,7 +5,7 @@ Inside the artwork is a copper NFC antenna and a tiny NXP tag. Tap a chip on any
 the phone reads what's stored on it, such as the chip's value or a link. A small red LED on the back glows while the
 phone is powering the chip. There's no battery: everything runs off the phone's NFC field.
 
-![RoyalFlux poker chip on a felt table](docs/images/blender/poker-chip-hero.jpg)
+![A RoyalFlux chip lying parts-side up on a phone, its LED lit, with the phone showing the NFC read](docs/images/blender/poker-chip-hero.jpg)
 
 | | |
 |:---:|:---:|
@@ -210,7 +210,12 @@ python3 make_poker_chip.py /tmp/new-chip.kicad_pcb 500   # second argument: the 
   stand-in: KiCad's real copper, solder mask and silkscreen layers decide where the render shows gold, green mask and
   white print, with small height differences between the layers. The parts are KiCad's 3D models in their real
   positions. [`blender/poker-chip-scene.blend`](blender/poker-chip-scene.blend) has everything packed in. Open it to
-  re-render or try other angles. It has four cameras: `Cam_Hero`, `Cam_Macro`, `Cam_TopDown` and `Cam_Low`.
+  re-render or try other angles. The cameras are:
+  - `Cam_Phone`: the hero shot. The generic, unbranded phone and its screen are in the `PhoneShot` collection.
+    The file opens in this setup, with the felt-side lit chip (`FlippedChip`) hidden because the phone covers it.
+  - `Cam_Macro`, `Cam_TopDown` and `Cam_Low`: the other shots. For these, hide `PhoneShot` and show `FlippedChip`.
+  - `Cam_Hero`: an earlier table shot that isn't used in this README.
+
   The stacked chips in the background are bare boards without parts, so they stack flat.
 
 ## License
