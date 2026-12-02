@@ -1,0 +1,32 @@
+NXP_XQFN-8_1.6x1.6mm_P0.5mm:
+  # NXP SOT902-3 (XQFN8, 1.6 x 1.6 x 0.5 mm), e.g. NT3H2111W0FHK / NT3H2211W0FHK
+  # Centre "metal area - not for soldering": no exposed pad, no land.
+  size_source: 'https://www.nxp.com/docs/en/data-sheet/NT3H2111_2211.pdf#page=70'
+  device_type: 'XQFN'
+  manufacturer: 'NXP'
+  ipc_class: 'qfn'
+  body_size_x:
+    minimum: 1.55
+    maximum: 1.65
+  body_size_y:
+    minimum: 1.55
+    maximum: 1.65
+  overall_height:
+    maximum: 0.5
+  num_pins_x: 1
+  num_pins_y: 3
+  pitch: 0.5
+  lead_width:
+    minimum: 0.15
+    maximum: 0.25
+  lead_len:
+    minimum: 0.35
+    maximum: 0.45
+  # Manufacturer land pattern (SOT902-3 reflow footprint, datasheet fig. 32)
+  pad_width: 0.22
+  pad_length: 0.4
+  pad_center_to_center_x: 1.2
+  pad_center_to_center_y: 1.2
+  pad_overrides:
+    1: # terminal 1 is wider (b1 0.25..0.35)
+      size: [0.4, 0.32]

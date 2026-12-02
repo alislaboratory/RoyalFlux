@@ -1,0 +1,55 @@
+{
+  "kind": "pcb",
+  "name": "NFC poker chip",
+  "source": "poker-chip.kicad_pcb",
+  "qty": 10,
+  "options": {
+    "layers": 2,
+    "thickness_mm": 1.6,
+    "color": "red",
+    "finish": "enig",
+    "copper_oz": 1
+  },
+  "features": {
+    "width_mm": 39.0,
+    "height_mm": 39.0,
+    "min_drill_mm": 0.3
+  },
+  "assembly": {
+    "sides": "bottom",
+    "parts": [
+      {
+        "ref": "U1",
+        "mpn": "NT3H2111W0FHKH",
+        "manufacturer": "NXP",
+        "package": "XQFN-8 1.6x1.6 (SOT902-3)",
+        "qty_per_board": 1
+      },
+      {
+        "ref": "R1",
+        "mpn": "0402WGF1001TCE",
+        "manufacturer": "UNI-ROYAL",
+        "package": "0402",
+        "qty_per_board": 1
+      },
+      {
+        "ref": "D1",
+        "mpn": "KT-0603R",
+        "manufacturer": "Hubei KENTO",
+        "package": "0603 red LED",
+        "qty_per_board": 1
+      },
+      {
+        "ref": "C2",
+        "mpn": "CL05B224KO5NNNC",
+        "manufacturer": "Samsung",
+        "package": "0402 220nF X7R 16V",
+        "qty_per_board": 1
+      }
+    ],
+    "dnp": [
+      "C1"
+    ],
+    "notes": "All assembled parts on the bottom side: U1 tag, C2 220nF on VOUT (datasheet 8.6), R1 1k + D1 red LED (lights from VOUT when a phone powers the tag). C1 (0402 tuning cap) is not fitted. AE1 is the PCB copper coil, not a part."
+  }
+}

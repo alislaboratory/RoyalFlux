@@ -1,0 +1,4 @@
+(sym_lib_table
+  (version 7)
+  (lib (name "poker-chip")(type "KiCad")(uri "${KIPRJMOD}/lib/poker-chip.kicad_sym")(options "")(descr "Project symbols"))
+)
