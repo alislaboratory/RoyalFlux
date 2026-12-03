@@ -139,8 +139,19 @@ Everything JLCPCB needs is in [`mfg/jlcpcb-20261202/poker-chip/`](mfg/jlcpcb-202
 
 1. Upload `poker-chip-gerbers-JLCPCB.zip` at [jlcpcb.com](https://jlcpcb.com/).
 2. Choose these PCB options: **2 layers, 1.6 mm, green solder mask, white silkscreen, ENIG, 1 oz copper**.
-3. Turn on **PCB Assembly**, choose the **bottom side**, then upload the BOM and CPL files.
-4. In the parts review, check that each part's rotation and pin 1 are right, especially U1 and D1's polarity.
+3. Turn on **PCB Assembly**, choose **Economic** and the **bottom side**, then upload the BOM and CPL files.
+   Add a remark that C1 is intentionally not fitted.
+4. In the placement preview, check that:
+   - C1's pads above U1 are empty.
+   - U1's pin 1 is on the corner with the white triangle.
+   - R1 and C2 sit stacked to the right of U1.
+   - D1 is furthest right, with its cathode (−) toward C2.
+
+**Tooling holes.** Economic assembly needs tooling holes, and the board has none, so JLCPCB drills two 1.15 mm
+non-plated holes through the chip. These holes show on both faces. On the first order they sat inside the
+dashed ring, one near the diamond and one near the heart, clear of the coil, the artwork and the parts. The
+alternative is Standard assembly, which costs more. It needs a board of at least 70 × 70 mm, so the chips ship
+in a panel with breakaway tabs on their edges. The first order used Economic assembly with JLCPCB's holes.
 
 U1 is an "extended" part at JLCPCB, so there's a one-off loading fee for it. The other three are JLCPCB
 basic parts. The first order was 20 boards.
