@@ -22,8 +22,8 @@ phone is powering the chip. There's no battery: everything runs off the phone's 
 
 <sub>These previews are GIFs. Click one to download the full-quality MP4 (1920 × 1080, 30 fps), or find all three in [`docs/videos/`](docs/videos/).</sub>
 
-> **Status:** the design passes KiCad's design checks (DRC and ERC). The first 20 boards, in green solder mask
-> with ENIG, are on order from JLCPCB and haven't been tested yet.
+> **Status:** the first order of 20 boards from JLCPCB, in green solder mask with ENIG, has arrived and works.
+> The chips format, write and read on an iPhone. The design passes KiCad's design checks (DRC and ERC).
 
 ---
 
@@ -158,8 +158,42 @@ basic parts. The first order was 20 boards.
 
 ## Writing data to a chip
 
-Out of the box the tag is blank. Any NFC writing app can store an NDEF record on it, for example
-NXP TagWriter (free on Android and iOS). Typical contents:
+### 1. Format each new chip (once)
+
+NXP ships the NT3H2111 unformatted. Its Capability Container (page 3) is all zeros, and the datasheet says
+NDEF can only be written after those bytes are set. Until then an iPhone says the tag is **"not supported"**
+when you try to write to it. That message means the phone did reach the chip, so the antenna is fine.
+
+To format a chip, write two pages with raw NFC commands. In NFC Tools (wakdev, free on iOS and Android):
+
+1. Go to **Other → Advanced NFC commands** and accept the warning.
+2. Enter both commands, separated by a comma:
+
+   ```
+   A2:04:03:00:FE:00, A2:03:E1:10:6D:00
+   ```
+
+   The first writes an empty NDEF message to page 4. The second writes the Capability Container
+   `E1 10 6D 00` to page 3: NDEF v1.0, 872 bytes, read/write.
+3. Send, and hold the chip still on the back of the phone until the scan finishes. iOS may report an error
+   even when the write worked, so check with **Read**: the chip should now show as NDEF and writable.
+
+If the chip still isn't recognised, the app may need the CRC added by hand. These are the same two commands
+with their ISO 14443-A CRC on the end:
+
+```
+A2:04:03:00:FE:00:E2:51, A2:03:E1:10:6D:00:62:5A
+```
+
+> **Careful:** page 3 is one-time programmable. Its bits can be set but never cleared, so type it exactly.
+> The last byte must be `00`. `0F` makes the chip permanently read-only. Try one chip before doing a batch.
+
+Smart NFC on iOS can also format blank Type 2 tags from its Advanced section without typing hex.
+
+### 2. Write the contents
+
+Once a chip is formatted, any NFC writing app can store an NDEF record on it, for example NFC Tools or
+NXP TagWriter. Typical contents:
 
 - **Text**, such as `100`, so the phone shows the chip's value.
 - **A URL**, such as a page that shows the chip's value or tracks a game.
